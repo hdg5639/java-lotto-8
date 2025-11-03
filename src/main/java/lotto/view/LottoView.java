@@ -48,6 +48,22 @@ public class LottoView {
         }
     }
 
+    public int inputBonus(WinNumber winNumber) {
+        while (true) {
+            try {
+                System.out.println();
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String raw = Console.readLine();
+                int bonus = Validator.parsePositiveInt(raw);
+                Validator.validateNumberRange(bonus);
+                Validator.validateNoDuplicates(winNumber.numbers(), bonus);
+                return bonus;
+            } catch (IllegalArgumentException e) {
+                printError(e);
+            }
+        }
+    }
+
     private void printError(Exception e) {
         System.out.println(e.getMessage());
     }

@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.record.WinNumber;
 import lotto.service.LottoGenerator;
 import lotto.view.LottoView;
 
@@ -16,5 +17,9 @@ public class LottoController {
 
         List<Lotto> lottos = lottoGenerator.generate(amount);
         lottoView.printLotto(lottos);
+
+        WinNumber win = lottoView.inputWinNumber();
+        int bonus = lottoView.inputBonus(win);
+        win = WinNumber.set(win.numbers(), bonus);
     }
 }

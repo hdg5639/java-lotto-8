@@ -68,4 +68,10 @@ public class Validator {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
+
+    public static void validateNoDuplicates(List<Integer> nums, int bonus) {
+        if (nums.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
 }
