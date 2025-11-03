@@ -1,4 +1,20 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
+import lotto.service.LottoGenerator;
+import lotto.view.LottoView;
+
+import java.util.List;
+
 public class LottoController {
+    private final LottoView lottoView = new LottoView();
+    private final LottoGenerator lottoGenerator = new LottoGenerator();
+
+    public void run() {
+        int amount = lottoView.inputAmount();
+        int ticket = amount/1000;
+
+        List<Lotto> lottos = lottoGenerator.generate(amount);
+        lottoView.printLotto(lottos);
+    }
 }
