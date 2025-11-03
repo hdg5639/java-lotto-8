@@ -82,10 +82,12 @@ public class LottoView {
     }
 
     private String formatPercent(long prize, int purchase) {
-        if (purchase == 0) return "0.0%";
+        if (purchase <= 0) return "0.0%";
+
         double rate = (double) prize / purchase * 100;
         double rounded = Math.round(rate * 10) / 10.0;
-        return rounded + "%";
+
+        return String.format("%,.1f%%", rounded);
     }
 
     private void printError(Exception e) {

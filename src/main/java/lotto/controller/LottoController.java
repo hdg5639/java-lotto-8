@@ -26,6 +26,6 @@ public class LottoController {
         win = WinNumber.set(win.numbers(), bonus);
 
         Result result = calculator.evaluate(lottos, win);
-        lottoView.printStatistics(result, ticket);
+        lottoView.printStatistics(result, amount);
     }
 }
