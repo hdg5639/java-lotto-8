@@ -8,7 +8,7 @@ import java.util.Set;
 public class Validator {
     public static int parsePositiveInt(String value) {
         try {
-            int number = Integer.parseInt(value);
+            int number = Integer.parseInt(value.trim());
 
             if (number <= 0)
                 throw new IllegalArgumentException();
