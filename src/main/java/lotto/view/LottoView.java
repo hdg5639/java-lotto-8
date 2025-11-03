@@ -3,6 +3,9 @@ package lotto.view;
 import camp.nextstep.edu.missionutils.Console;
 import lotto.exception.Validator;
 
+import java.util.Arrays;
+import java.util.List;
+
 
 public class LottoView {
 
@@ -19,6 +22,13 @@ public class LottoView {
             }
         }
     }
+
+    public void printLotto(List<int[]> lottoList) {
+        for(int[] lotto : lottoList) {
+            System.out.println(Arrays.toString(lotto));
+        }
+    }
+
 
     private void printError(Exception e) {
         System.out.println(e.getMessage());
