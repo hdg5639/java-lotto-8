@@ -16,9 +16,9 @@ public class LottoController {
 
     public void run() {
         int amount = lottoView.inputAmount();
-        int ticket = amount/1000;
+        int ticket = amount / 1000;
 
-        List<Lotto> lottos = lottoGenerator.generate(amount);
+        List<Lotto> lottos = lottoGenerator.generate(ticket);
         lottoView.printLotto(lottos);
 
         WinNumber win = lottoView.inputWinNumber();
@@ -26,6 +26,6 @@ public class LottoController {
         win = WinNumber.set(win.numbers(), bonus);
 
         Result result = calculator.evaluate(lottos, win);
-
+        lottoView.printStatistics(result, ticket);
     }
 }

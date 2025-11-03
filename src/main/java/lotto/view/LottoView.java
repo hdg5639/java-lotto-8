@@ -2,7 +2,9 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
+import lotto.enums.Rank;
 import lotto.exception.Validator;
+import lotto.record.Result;
 import lotto.record.WinNumber;
 
 import java.util.List;
@@ -62,6 +64,28 @@ public class LottoView {
                 printError(e);
             }
         }
+    }
+
+    public void printStatistics(Result result, int purchaseAmount) {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        printLine(Rank.FIFTH, result.count(Rank.FIFTH));
+        printLine(Rank.FOURTH, result.count(Rank.FOURTH));
+        printLine(Rank.THIRD, result.count(Rank.THIRD));
+        printLine(Rank.SECOND, result.count(Rank.SECOND));
+        printLine(Rank.FIRST, result.count(Rank.FIRST));
+        System.out.println("총 수익률은 " + formatPercent(result.total(), purchaseAmount) + "입니다.");
+    }
+
+    private void printLine(Rank rank, int count) {
+        System.out.println(rank.label() + " - " + count + "개");
+    }
+
+    private String formatPercent(long prize, int purchase) {
+        if (purchase == 0) return "0.0%";
+        double rate = (double) prize / purchase * 100;
+        double rounded = Math.round(rate * 10) / 10.0;
+        return rounded + "%";
     }
 
     private void printError(Exception e) {

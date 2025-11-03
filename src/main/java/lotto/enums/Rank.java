@@ -32,4 +32,8 @@ public enum Rank {
     public long prize() {
         return prize;
     }
+
+    public String label() {
+        return label;
+    }
 }
