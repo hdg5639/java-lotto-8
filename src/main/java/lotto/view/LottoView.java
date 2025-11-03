@@ -3,6 +3,7 @@ package lotto.view;
 import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
 import lotto.exception.Validator;
+import lotto.record.WinNumber;
 
 import java.util.List;
 
@@ -31,6 +32,21 @@ public class LottoView {
         }
     }
 
+    public WinNumber inputWinNumber() {
+        while (true) {
+            try {
+                System.out.println();
+                System.out.println("당첨 번호를 입력해 주세요.");
+                String raw = Console.readLine();
+                List<Integer> nums = Validator.parseWinNumber(raw);
+                Validator.validateNumberRange(nums);
+                Validator.validateNoDuplicates(nums);
+                return WinNumber.set(nums, 0);
+            } catch (IllegalArgumentException e) {
+                printError(e);
+            }
+        }
+    }
 
     private void printError(Exception e) {
         System.out.println(e.getMessage());
