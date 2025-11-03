@@ -1,4 +1,26 @@
 package lotto.view;
 
+import camp.nextstep.edu.missionutils.Console;
+import lotto.exception.Validator;
+
+
 public class LottoView {
+
+    public int inputAmount() {
+        while (true) {
+            try {
+                System.out.println("구입금액을 입력해 주세요.");
+                String raw = Console.readLine();
+                int amount = Validator.parsePositiveInt(raw);
+                Validator.validateAmount(amount);
+                return amount;
+            } catch (IllegalArgumentException e) {
+                printError(e);
+            }
+        }
+    }
+
+    private void printError(Exception e) {
+        System.out.println(e.getMessage());
+    }
 }
