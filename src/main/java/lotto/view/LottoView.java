@@ -4,7 +4,6 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
 import lotto.exception.Validator;
 
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -25,6 +24,8 @@ public class LottoView {
     }
 
     public void printLotto(List<Lotto> lottoList) {
+        System.out.println(lottoList.size()+"개를 구매했습니다.");
+
         for(Lotto value : lottoList) {
             System.out.println(value.getNumbers().toString());
         }
