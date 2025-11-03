@@ -30,7 +30,7 @@ public class ValidatorTest {
 
     @DisplayName("구입 금액은 테스트")
     @Test
-    void validateMultipleOfThousand() {
+    void validateAmount() {
         Validator.validateAmount(8000);
         assertThatThrownBy(() -> Validator.validateAmount(8500))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -39,7 +39,7 @@ public class ValidatorTest {
 
     @DisplayName("쉼표 기준 6개 숫자 파싱 및 범위, 중복 검증 테스트")
     @Test
-    void parseSixCommaSeparatedInts_and_validate() {
+    void parseWinNumber_and_validate() {
         List<Integer> ok = Validator.parseWinNumber("1,2,3,4,5,6");
         Validator.validateSize(ok);
         Validator.validateNoDuplicates(ok);
@@ -59,7 +59,7 @@ public class ValidatorTest {
 
     @DisplayName("보너스 번호는 당첨 번호와 중복 테스트")
     @Test
-    void validateNotContains() {
+    void validateNoDuplicates() {
         assertThatThrownBy(() -> Validator.validateNoDuplicates(List.of(1, 2, 3, 4, 5, 6), 6))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageStartingWith("[ERROR]");
